@@ -2376,8 +2376,8 @@
               </svg>
               <span class="drop-zone-text">Tap to select photos</span>
               <span class="drop-zone-sub">or drag and drop</span>
+              <input type="file" id="file-input" accept="image/*,video/*" multiple aria-label="Choose files" style="display:none">
             </label>
-            <input type="file" id="file-input" accept="image/*,video/*" multiple aria-label="Choose files" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0)">
 
             <div class="preview-grid" id="preview-grid" aria-label="Selected file previews"></div>
 
@@ -2880,9 +2880,12 @@
       handleFiles(e.dataTransfer.files);
     });
 
-    fileInput.addEventListener('change', function() {
-      handleFiles(fileInput.files);
-    });
+    function onFileChange(e) {
+      var files = (e.target && e.target.files && e.target.files.length) ? e.target.files : fileInput.files;
+      if (files && files.length) handleFiles(files);
+    }
+    fileInput.addEventListener('change', onFileChange);
+    fileInput.addEventListener('input', onFileChange);
 
     var MAX_FILE_SIZE = 200 * 1024 * 1024; // 200MB
 
