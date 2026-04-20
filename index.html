@@ -1339,6 +1339,7 @@
     }
 
     .drop-zone {
+      position: relative;
       border: 1px dashed var(--light-gray);
       border-radius: 6px;
       padding: 36px 20px;
@@ -1349,6 +1350,16 @@
       gap: 10px;
       cursor: pointer;
       transition: border-color 0.3s ease, background 0.3s ease;
+      overflow: hidden;
+    }
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 0;
     }
 
     .drop-zone.dragover {
@@ -2369,15 +2380,15 @@
         <div class="upload-card reveal" id="upload-card">
           <!-- Upload Form -->
           <div id="upload-form">
-            <label class="drop-zone" id="drop-zone" tabindex="0" aria-label="Select photos or videos to upload">
+            <div class="drop-zone" id="drop-zone" aria-label="Select photos or videos to upload">
               <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
                 <circle cx="12" cy="13" r="4"/>
               </svg>
               <span class="drop-zone-text">Tap to select photos</span>
               <span class="drop-zone-sub">or drag and drop</span>
-              <input type="file" id="file-input" accept="image/*,video/*" multiple aria-label="Choose files" style="display:none">
-            </label>
+              <input type="file" id="file-input" accept="image/*,video/*" multiple aria-label="Choose files">
+            </div>
 
             <div class="preview-grid" id="preview-grid" aria-label="Selected file previews"></div>
 
