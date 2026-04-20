@@ -2376,8 +2376,8 @@
               </svg>
               <span class="drop-zone-text">Tap to select photos</span>
               <span class="drop-zone-sub">or drag and drop</span>
-              <input type="file" id="file-input" accept="image/*,video/*" multiple aria-label="Choose files" style="display:none">
             </label>
+            <input type="file" id="file-input" accept="image/*,video/*" multiple aria-label="Choose files" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0;pointer-events:none;">
 
             <div class="preview-grid" id="preview-grid" aria-label="Selected file previews"></div>
 
@@ -2877,12 +2877,31 @@
     dropZone.addEventListener('drop', function(e) {
       e.preventDefault();
       dropZone.classList.remove('dragover');
-      handleFiles(e.dataTransfer.files);
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFiles(e.dataTransfer.files);
+      }
     });
 
-    function onFileChange(e) {
-      var files = (e.target && e.target.files && e.target.files.length) ? e.target.files : fileInput.files;
-      if (files && files.length) handleFiles(files);
+    // iOS Safari can deliver the FileList on the input element itself rather
+    // than via e.target, and occasionally delays it by a tick after the
+    // change event. Read from fileInput.files and retry on the next frame
+    // if the list is momentarily empty.
+    function readSelectedFiles() {
+      if (fileInput.files && fileInput.files.length) {
+        handleFiles(fileInput.files);
+        return true;
+      }
+      return false;
+    }
+
+    function onFileChange() {
+      if (readSelectedFiles()) return;
+      // iOS Safari fallback: try again on the next animation frame.
+      requestAnimationFrame(function() {
+        if (readSelectedFiles()) return;
+        // Final fallback: give the browser a little more time.
+        setTimeout(readSelectedFiles, 50);
+      });
     }
     fileInput.addEventListener('change', onFileChange);
     fileInput.addEventListener('input', onFileChange);
