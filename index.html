@@ -2867,10 +2867,6 @@
     var selectedFiles = [];
 
     /* Drop zone interactions */
-    dropZone.addEventListener('click', function() {
-      fileInput.click();
-    });
-
     dropZone.addEventListener('keydown', function(e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
