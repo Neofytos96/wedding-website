@@ -2992,7 +2992,8 @@
         var timestamp = Date.now();
         var storagePath = 'uploads/' + guestName + '/' + timestamp + '_' + file.name;
         var storageRef = ref(storage, storagePath);
-        var uploadTask = uploadBytesResumable(storageRef, file);
+        var mimeType = file.type || 'image/jpeg';
+        var uploadTask = uploadBytesResumable(storageRef, file, { contentType: mimeType });
 
         uploadTask.on('state_changed',
           function(snapshot) {
