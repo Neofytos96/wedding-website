@@ -187,7 +187,7 @@
       align-items: center;
       justify-content: center;
       margin: 0 auto 32px;
-      color: var(--accent);
+      color: rgba(200, 169, 110, 0.8);
     }
 
     .monogram__ring {
@@ -213,7 +213,7 @@
       font-weight: 600;
       font-size: 1.5rem;
       line-height: 1;
-      color: var(--accent);
+      color: rgba(255, 255, 255, 0.9);
       position: relative;
       z-index: 1;
     }
@@ -371,10 +371,26 @@
       align-items: center;
       justify-content: center;
       background: var(--off-white);
+      background-image: url('photos/IMG_5116.JPG');
+      background-size: cover;
+      background-position: center 60%;
       text-align: center;
       padding: 0 24px;
       position: relative;
       overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26, 26, 24, 0.38) 0%,
+        rgba(26, 26, 24, 0.22) 50%,
+        rgba(26, 26, 24, 0.52) 100%
+      );
+      z-index: 0;
     }
 
     .hero__bg-canvas {
@@ -383,11 +399,12 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
+      z-index: 1;
     }
 
     .hero__content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -395,6 +412,7 @@
 
     .hero-label {
       margin-bottom: 24px;
+      color: rgba(255, 255, 255, 0.75);
     }
 
     .hero-names {
@@ -404,14 +422,14 @@
       font-size: clamp(2.4rem, 6vw, 4.8rem);
       line-height: 1.0;
       letter-spacing: -0.02em;
-      color: var(--dark);
+      color: #FFFFFF;
       margin-bottom: 28px;
     }
 
     .hero-rule {
       width: 40px;
       height: 1px;
-      background: var(--accent);
+      background: var(--gold-line);
       border: none;
       margin: 0 auto 28px;
     }
@@ -419,6 +437,7 @@
     .hero-location {
       margin-bottom: 8px;
       margin-top: 0;
+      color: rgba(255, 255, 255, 0.75);
     }
 
     .hero-date {
@@ -426,7 +445,7 @@
       font-weight: 300;
       font-size: 0.9rem;
       letter-spacing: 0.2em;
-      color: var(--mid-gray);
+      color: rgba(255, 255, 255, 0.6);
     }
 
     .hero-scroll {
@@ -435,12 +454,19 @@
       left: 50%;
       transform: translateX(-50%);
       animation: pulse-fade 2.4s ease-in-out infinite;
+      z-index: 2;
     }
 
     .hero-scroll svg {
       width: 20px;
       height: 20px;
-      stroke: var(--accent);
+      stroke: rgba(255, 255, 255, 0.7);
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        background-position: center 55%;
+      }
     }
 
     @keyframes pulse-fade {
@@ -469,7 +495,7 @@
       font-weight: 300;
       font-size: clamp(2rem, 5vw, 3.2rem);
       line-height: 1;
-      color: var(--dark);
+      color: #FFFFFF;
       display: block;
       min-width: 2ch;
       text-align: center;
@@ -487,13 +513,13 @@
       font-size: 0.62rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--mid-gray);
+      color: rgba(255, 255, 255, 0.6);
     }
 
     .countdown-sep {
       width: 1px;
       height: 32px;
-      background: var(--light-gray);
+      background: rgba(255, 255, 255, 0.25);
       flex-shrink: 0;
     }
 
@@ -1244,6 +1270,30 @@
       max-width: 380px;
     }
 
+    /* ───────── Accent Strip ───────── */
+    .accent-strip {
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+    }
+
+    .accent-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 70%;
+      display: block;
+    }
+
+    @media (max-width: 767px) {
+      .accent-strip {
+        height: 200px;
+      }
+      .accent-strip img {
+        object-position: center 70%;
+      }
+    }
+
     /* ───────── Photo Upload ───────── */
     .upload-section {
       background: var(--off-white);
@@ -1525,112 +1575,6 @@
       animation-delay: 0.2s;
     }
 
-    /* ───────── Guest Photo Wall ───────── */
-    .photo-wall {
-      margin-top: 64px;
-      max-width: 680px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .photo-wall__heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 300;
-      font-size: 1.8rem;
-      color: var(--dark);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-
-    .photo-wall__sub {
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      font-size: 0.88rem;
-      color: var(--mid-gray);
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .photo-wall__grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    /* Skeleton loading tiles */
-    .photo-wall__skeleton {
-      aspect-ratio: 1/1;
-      background: var(--light-gray);
-      border-radius: var(--radius-md);
-      animation: skeleton-pulse 1.6s ease-in-out infinite;
-    }
-
-    .photo-wall__skeleton:nth-child(2) { animation-delay: 0.15s; }
-    .photo-wall__skeleton:nth-child(3) { animation-delay: 0.30s; }
-    .photo-wall__skeleton:nth-child(4) { animation-delay: 0.45s; }
-    .photo-wall__skeleton:nth-child(5) { animation-delay: 0.60s; }
-    .photo-wall__skeleton:nth-child(6) { animation-delay: 0.75s; }
-
-    @keyframes skeleton-pulse {
-      0%, 100% { opacity: 0.5; }
-      50%       { opacity: 1; }
-    }
-
-    /* Real photos */
-    .photo-wall__item {
-      aspect-ratio: 1/1;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      background: var(--light-gray);
-    }
-
-    .photo-wall__item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform var(--duration-slow) var(--ease-out-expo);
-    }
-
-    @media (hover: hover) {
-      .photo-wall__item:hover img {
-        transform: scale(1.06);
-      }
-    }
-
-    /* Guest name badge on hover */
-    .photo-wall__item::after {
-      content: attr(data-guest);
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 20px 10px 8px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 300;
-      color: white;
-      background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    @media (hover: hover) {
-      .photo-wall__item:hover::after {
-        opacity: 1;
-      }
-    }
-
-    .photo-wall__empty {
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      font-size: 0.9rem;
-      color: var(--mid-gray);
-      text-align: center;
-      padding: 40px 0;
-    }
 
     /* ───────── Lightbox ───────── */
     .lightbox {
@@ -1897,11 +1841,6 @@
         margin-top: 40px;
       }
 
-      /* Photo wall */
-      .photo-wall__grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       /* Lightbox on mobile */
       .lightbox__stage {
         padding: 0 48px;
@@ -1969,9 +1908,6 @@
         height: 13px;
       }
 
-      .photo-wall__grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     /* Extra small — 375px and below */
@@ -2011,7 +1947,6 @@
     <nav aria-label="Main navigation">
       <ul class="nav-links">
         <li><a href="#our-day">Our Day</a></li>
-        <li><a href="#rsvp">RSVP</a></li>
         <li><a href="#schedule">Schedule</a></li>
         <li><a href="#story">Gallery</a></li>
         <li><a href="#photos">Photos</a></li>
@@ -2028,7 +1963,6 @@
   <div class="mobile-nav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
     <button class="mobile-nav-close" aria-label="Close menu">&times;</button>
     <a href="#our-day">Our Day</a>
-    <a href="#rsvp">RSVP</a>
     <a href="#schedule">Schedule</a>
     <a href="#story">Gallery</a>
     <a href="#photos">Photos</a>
@@ -2049,7 +1983,7 @@
         <h1 class="hero-names reveal">Neofytos &amp; Tatiana</h1>
         <hr class="hero-rule reveal">
         <p class="label-caption hero-location reveal">Athienou &middot; Cyprus</p>
-        <p class="hero-date reveal">[DATE]</p>
+        <p class="hero-date reveal">23 May 2026</p>
         <div class="hero-countdown reveal" aria-label="Countdown to the wedding">
           <div class="countdown-unit">
             <span class="countdown-number" id="cd-days">--</span>
@@ -2085,13 +2019,13 @@
         <h2 class="section-label reveal">Our Day</h2>
         <div class="our-day-block reveal">
           <p class="label-caption">The Date</p>
-          <p class="our-day-value">[DATE]</p>
+          <p class="our-day-value">23 May 2026</p>
         </div>
         <div class="our-day-block reveal">
           <p class="label-caption">The Venue</p>
           <p class="our-day-value">Anamnisis Hall</p>
           <p class="our-day-sub">52 Michail Georgiou Street, Athienou, Larnaca 7600, Cyprus</p>
-          <a href="https://maps.google.com/?q=Anamnisis+Hall+Athienou+Cyprus" target="_blank" rel="noopener" class="our-day-link" aria-label="View venue on Google Maps">View on Maps &rarr;</a>
+          <a href="https://maps.app.goo.gl/7JzKREFsYPgQ95TQ8" target="_blank" rel="noopener" class="our-day-link" aria-label="View venue on Google Maps">View on Maps &rarr;</a>
           <a href="https://anamnisis.eu" target="_blank" rel="noopener" class="our-day-link" aria-label="Visit Anamnisis Hall website">anamnisis.eu &rarr;</a>
         </div>
       </div>
@@ -2110,173 +2044,6 @@
       <div class="botanical-divider__line"></div>
     </div>
 
-    <!-- ═══════ RSVP ═══════ -->
-    <section class="rsvp" id="rsvp" aria-label="RSVP">
-      <div class="rsvp-inner">
-        <h2 class="section-label reveal">RSVP</h2>
-        <p class="rsvp-subtitle reveal">
-          Kindly respond by [RSVP_DEADLINE]
-        </p>
-
-        <!-- Form — default state -->
-        <form class="rsvp-form reveal" id="rsvp-form" novalidate data-delay="150">
-
-          <!-- Attending toggle -->
-          <fieldset class="rsvp-fieldset">
-            <legend class="rsvp-legend">Will you be joining us?</legend>
-            <div class="rsvp-toggle-group" role="group" aria-label="Attendance">
-              <label class="rsvp-toggle-option">
-                <input type="radio" name="attendance" value="yes" required>
-                <span class="rsvp-toggle-face">
-                  <span class="rsvp-toggle-icon" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="2 8 6 12 14 4"/>
-                    </svg>
-                  </span>
-                  Joyfully accepts
-                </span>
-              </label>
-              <label class="rsvp-toggle-option">
-                <input type="radio" name="attendance" value="no">
-                <span class="rsvp-toggle-face">
-                  <span class="rsvp-toggle-icon" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke-width="1.5" stroke-linecap="round">
-                      <line x1="3" y1="3" x2="13" y2="13"/>
-                      <line x1="13" y1="3" x2="3" y2="13"/>
-                    </svg>
-                  </span>
-                  Regretfully declines
-                </span>
-              </label>
-            </div>
-          </fieldset>
-
-          <!-- Fields shown only when attending = yes -->
-          <div class="rsvp-attending-fields" id="rsvp-attending-fields" aria-live="polite">
-
-            <!-- Full name -->
-            <div class="rsvp-field">
-              <label class="rsvp-field-label" for="rsvp-name">Full name</label>
-              <input
-                class="rsvp-field-input"
-                type="text"
-                id="rsvp-name"
-                name="name"
-                placeholder="Your full name"
-                autocomplete="name"
-              >
-              <span class="rsvp-field-error" id="rsvp-name-error" role="alert" aria-live="assertive"></span>
-            </div>
-
-            <!-- Guest count -->
-            <div class="rsvp-field">
-              <label class="rsvp-field-label" for="rsvp-guests">Number of guests attending</label>
-              <div class="rsvp-stepper" role="group" aria-label="Guest count">
-                <button type="button" class="rsvp-stepper-btn" id="rsvp-minus" aria-label="Decrease guest count">
-                  <svg viewBox="0 0 16 16" fill="none" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="8" x2="13" y2="8"/></svg>
-                </button>
-                <output class="rsvp-stepper-value" id="rsvp-guests" aria-live="polite">1</output>
-                <button type="button" class="rsvp-stepper-btn" id="rsvp-plus" aria-label="Increase guest count">
-                  <svg viewBox="0 0 16 16" fill="none" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
-                </button>
-              </div>
-              <input type="hidden" name="guestCount" id="rsvp-guest-count" value="1">
-            </div>
-
-            <!-- Meal preference -->
-            <fieldset class="rsvp-fieldset">
-              <legend class="rsvp-legend">Meal preference</legend>
-              <div class="rsvp-radio-group">
-                <label class="rsvp-radio-option">
-                  <input type="radio" name="meal" value="meat">
-                  <span class="rsvp-radio-indicator"></span>
-                  Meat
-                </label>
-                <label class="rsvp-radio-option">
-                  <input type="radio" name="meal" value="fish">
-                  <span class="rsvp-radio-indicator"></span>
-                  Fish
-                </label>
-                <label class="rsvp-radio-option">
-                  <input type="radio" name="meal" value="vegetarian">
-                  <span class="rsvp-radio-indicator"></span>
-                  Vegetarian
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- Dietary restrictions -->
-            <div class="rsvp-field">
-              <label class="rsvp-field-label" for="rsvp-dietary">Dietary requirements or allergies
-                <span class="rsvp-optional">(optional)</span>
-              </label>
-              <textarea
-                class="rsvp-field-input rsvp-field-textarea"
-                id="rsvp-dietary"
-                name="dietary"
-                placeholder="e.g. gluten-free, nut allergy"
-                rows="3"
-              ></textarea>
-            </div>
-
-            <!-- Song request -->
-            <div class="rsvp-field">
-              <label class="rsvp-field-label" for="rsvp-song">Song request for the dance floor
-                <span class="rsvp-optional">(optional)</span>
-              </label>
-              <input
-                class="rsvp-field-input"
-                type="text"
-                id="rsvp-song"
-                name="song"
-                placeholder="What gets you on the dance floor?"
-              >
-            </div>
-
-          </div><!-- /rsvp-attending-fields -->
-
-          <!-- Declining — name field still needed -->
-          <div class="rsvp-declining-fields" id="rsvp-declining-fields">
-            <div class="rsvp-field">
-              <label class="rsvp-field-label" for="rsvp-decline-name">Your name</label>
-              <input
-                class="rsvp-field-input"
-                type="text"
-                id="rsvp-decline-name"
-                name="declineName"
-                placeholder="So we know who we'll miss"
-                autocomplete="name"
-              >
-            </div>
-          </div>
-
-          <button type="submit" class="rsvp-submit-btn" id="rsvp-submit">
-            <span class="rsvp-submit-text">Send RSVP</span>
-            <svg class="rsvp-submit-icon" viewBox="0 0 20 20" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="3" y1="10" x2="17" y2="10"/>
-              <polyline points="11 4 17 10 11 16"/>
-            </svg>
-          </button>
-
-          <p class="rsvp-form-error" id="rsvp-form-error" role="alert" aria-live="assertive"></p>
-        </form>
-
-        <!-- Success state — hidden until submitted -->
-        <div class="rsvp-success" id="rsvp-success" aria-live="polite" aria-hidden="true">
-          <div class="rsvp-success__icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="24" cy="24" r="21" stroke="var(--accent)"/>
-              <polyline points="14 24 20 30 34 18" stroke="var(--accent)"/>
-            </svg>
-          </div>
-          <p class="rsvp-success__heading">Thank you!</p>
-          <p class="rsvp-success__body" id="rsvp-success-body">
-            We can't wait to celebrate with you.
-          </p>
-        </div>
-
-      </div>
-    </section>
 
     <!-- Botanical Divider -->
     <div class="botanical-divider reveal" aria-hidden="true">
@@ -2312,7 +2079,7 @@
             </div>
             <div class="timeline-v2__card">
               <p class="timeline-v2__time-col-inline">15:00</p>
-              <p class="timeline-v2__title">Groom's Preparation</p>
+              <p class="timeline-v2__title">Getting the Groom Ready</p>
               <p class="timeline-v2__desc">The groom gets ready surrounded by his closest family and friends</p>
             </div>
           </div>
@@ -2336,7 +2103,7 @@
             </div>
             <div class="timeline-v2__card">
               <p class="timeline-v2__time-col-inline">16:30</p>
-              <p class="timeline-v2__title">Bride's Preparation</p>
+              <p class="timeline-v2__title">Getting the Bride Ready</p>
               <p class="timeline-v2__desc">The bride gets ready — hair, makeup, and the final beautiful details</p>
             </div>
           </div>
@@ -2431,74 +2198,140 @@
 
         <div class="story-timeline">
 
-          <!-- Moment 1 -->
+          <!-- Moment 1 — portrait, left-aligned (early days) -->
           <article class="story-moment reveal" data-delay="0">
             <div class="story-moment__meta">
-              <span class="story-moment__year">[YEAR]</span>
-              <span class="story-moment__label">[e.g. How We Met]</span>
+              <span class="story-moment__year">2019</span>
+              <span class="story-moment__label">How It Started</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Photo: [describe]">
-                <!-- Replace with: <img src="..." alt="..." loading="lazy"> -->
-                <div class="photo-placeholder-inner" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                </div>
+              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Couple kissing on a clifftop overlooking Lara Beach, Cyprus">
+                <img src="photos/IMG-7d80a1e09b8d171ade4ba40dcd592996-V.jpg" alt="Couple selfie with a kiss on the cheek, beautiful coastal beach below" loading="lazy">
               </div>
-              <p class="story-moment__caption">[Add a short caption about this moment — one or two warm sentences.]</p>
+              <p class="story-moment__caption">A summer, a beach, a kiss — and suddenly everything changed.</p>
             </div>
           </article>
 
-          <!-- Moment 2 — landscape, right-aligned -->
+          <!-- Moment 2 — square, right-aligned (early days) -->
           <article class="story-moment story-moment--right reveal" data-delay="100">
             <div class="story-moment__meta">
-              <span class="story-moment__year">[YEAR]</span>
-              <span class="story-moment__label">[e.g. First Trip Together]</span>
+              <span class="story-moment__year">2019</span>
+              <span class="story-moment__label">Summer Adventures</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--landscape" aria-label="Photo: [describe]">
-                <div class="photo-placeholder-inner" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                </div>
+              <div class="story-moment__photo story-moment__photo--square" aria-label="Couple laughing together at a rocky gorge in Cyprus">
+                <img src="photos/IMG-81c19a4872eb3121801ed6136ae9d21b-V.jpg" alt="Couple smiling and laughing together at a rocky gorge" loading="lazy">
               </div>
-              <p class="story-moment__caption">[Add a short caption about this moment.]</p>
+              <p class="story-moment__caption">Every adventure better with you beside me.</p>
             </div>
           </article>
 
-          <!-- Moment 3 -->
+          <!-- Moment 3 — portrait, left-aligned (early days) -->
           <article class="story-moment reveal" data-delay="0">
             <div class="story-moment__meta">
-              <span class="story-moment__year">[YEAR]</span>
-              <span class="story-moment__label">[e.g. The Proposal]</span>
+              <span class="story-moment__year">2019</span>
+              <span class="story-moment__label">Exploring Together</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--square" aria-label="Photo: [describe]">
-                <div class="photo-placeholder-inner" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                </div>
+              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Couple standing inside Avakas Gorge, Cyprus">
+                <img src="photos/IMG-ee4ba29907c3644a57d3945fbee970d6-V.jpg" alt="Couple standing inside a dramatic narrow canyon gorge" loading="lazy">
               </div>
-              <p class="story-moment__caption">[Add a short caption about this moment.]</p>
+              <p class="story-moment__caption">The world is bigger and more beautiful when we explore it together.</p>
             </div>
           </article>
 
-          <!-- Moment 4 — landscape, right-aligned -->
+          <!-- Moment 4 — portrait, right-aligned -->
           <article class="story-moment story-moment--right reveal" data-delay="100">
             <div class="story-moment__meta">
-              <span class="story-moment__year">[YEAR]</span>
-              <span class="story-moment__label">[e.g. Now &amp; Always]</span>
+              <span class="story-moment__year">2020</span>
+              <span class="story-moment__label">Lost Together Abroad</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Photo: [describe]">
-                <div class="photo-placeholder-inner" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                </div>
+              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Neofytos and Tatiana on the Dingle Peninsula cliffs, Ireland">
+                <img src="photos/IMG_0719.jpeg" alt="Neofytos and Tatiana on the coastal cliffs, smiling together" loading="lazy">
               </div>
-              <p class="story-moment__caption">[Add a short caption about this moment.]</p>
+              <p class="story-moment__caption">New city, new country — the best part was exploring it all together.</p>
+            </div>
+          </article>
+
+          <!-- Moment 5 — landscape, left-aligned -->
+          <article class="story-moment reveal" data-delay="0">
+            <div class="story-moment__meta">
+              <span class="story-moment__year">2021</span>
+              <span class="story-moment__label">Further Afield</span>
+            </div>
+            <div class="story-moment__body">
+              <div class="story-moment__photo story-moment__photo--landscape" aria-label="Couple sitting on a hilltop overlooking a sweeping river valley">
+                <img src="photos/IMG_3839.jpeg" alt="Couple sitting on a sunlit hilltop looking out over a sweeping river valley" loading="lazy">
+              </div>
+              <p class="story-moment__caption">Still, quiet, together — the world spread out below us.</p>
+            </div>
+          </article>
+
+          <!-- Moment 6 — portrait, right-aligned -->
+          <article class="story-moment story-moment--right reveal" data-delay="100">
+            <div class="story-moment__meta">
+              <span class="story-moment__year">2022</span>
+              <span class="story-moment__label">City Winters</span>
+            </div>
+            <div class="story-moment__body">
+              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Couple on the Thames embankment in London, Millennium Bridge in the background">
+                <img src="photos/IMG_3142.jpeg" alt="Couple standing together on the Thames embankment in winter coats, Millennium Bridge in the background" loading="lazy">
+              </div>
+              <p class="story-moment__caption">London in winter — bundled up, happy, nowhere else we'd rather be.</p>
+            </div>
+          </article>
+
+          <!-- Moment 7 — square, left-aligned -->
+          <article class="story-moment reveal" data-delay="0">
+            <div class="story-moment__meta">
+              <span class="story-moment__year">2022</span>
+              <span class="story-moment__label">Somewhere Warm</span>
+            </div>
+            <div class="story-moment__body">
+              <div class="story-moment__photo story-moment__photo--square" aria-label="Couple at a beach café with frappés, sea behind them">
+                <img src="photos/IMG_6299.JPG" alt="Couple laughing together across a beach café table with iced coffees, golden afternoon light" loading="lazy">
+              </div>
+              <p class="story-moment__caption">Frappés, sunshine, and each other — a perfect afternoon.</p>
+            </div>
+          </article>
+
+          <!-- Moment 8 — landscape, right-aligned -->
+          <article class="story-moment story-moment--right reveal" data-delay="100">
+            <div class="story-moment__meta">
+              <span class="story-moment__year">2025</span>
+              <span class="story-moment__label">Ancient Streets</span>
+            </div>
+            <div class="story-moment__body">
+              <div class="story-moment__photo story-moment__photo--landscape" aria-label="Couple holding hands in an old Arabian souk with a vivid blue wooden door">
+                <img src="photos/IMG_6135.JPG" alt="Couple standing facing each other and holding hands in a historic Arabian courtyard with a striking blue door" loading="lazy">
+              </div>
+              <p class="story-moment__caption">Lost in a souk, found in each other.</p>
+            </div>
+          </article>
+
+          <!-- Moment 9 — portrait, left-aligned -->
+          <article class="story-moment reveal" data-delay="0">
+            <div class="story-moment__meta">
+              <span class="story-moment__year">2025</span>
+              <span class="story-moment__label">Golden Hours</span>
+            </div>
+            <div class="story-moment__body">
+              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Couple embracing at sunset above Piazza del Popolo, Rome">
+                <img src="photos/IMG_8220.jpeg" alt="Couple in a close embrace at golden hour above Rome, the Piazza del Popolo spreading behind them" loading="lazy">
+              </div>
+              <p class="story-moment__caption">Rome at dusk — and the best chapter still ahead.</p>
             </div>
           </article>
 
         </div><!-- /story-timeline -->
       </div>
     </section>
+
+    <!-- Accent Strip -->
+    <div class="accent-strip" aria-hidden="true">
+      <img src="photos/IMG_3367.JPG" alt="" loading="lazy">
+    </div>
 
     <!-- Botanical Divider -->
     <div class="botanical-divider reveal" aria-hidden="true">
@@ -2559,24 +2392,6 @@
           </div>
         </div>
 
-        <!-- Guest Photo Wall -->
-        <div class="photo-wall" id="photo-wall">
-          <p class="photo-wall__heading reveal">From Our Guests</p>
-          <p class="photo-wall__sub reveal">Photos shared by everyone celebrating with us</p>
-          <div class="photo-wall__grid" id="photo-wall-grid" aria-label="Guest photos">
-            <!-- Populated by JS from Firebase Storage -->
-            <!-- Skeleton loading state shown initially -->
-            <div class="photo-wall__skeleton" aria-hidden="true"></div>
-            <div class="photo-wall__skeleton" aria-hidden="true"></div>
-            <div class="photo-wall__skeleton" aria-hidden="true"></div>
-            <div class="photo-wall__skeleton" aria-hidden="true"></div>
-            <div class="photo-wall__skeleton" aria-hidden="true"></div>
-            <div class="photo-wall__skeleton" aria-hidden="true"></div>
-          </div>
-          <p class="photo-wall__empty" id="photo-wall-empty" style="display:none">
-            Be the first to share a memory from our day
-          </p>
-        </div>
       </div>
     </section>
   </main>
@@ -2590,7 +2405,7 @@
       <span class="monogram__letters">N&amp;T</span>
     </div>
     <p class="footer-names">Neofytos &amp; Tatiana</p>
-    <p class="label-caption footer-date">[DATE]</p>
+    <p class="label-caption footer-date">23 May 2026</p>
     <p class="footer-tagline">Made with love &middot; Athienou, Cyprus</p>
     <a href="https://anamnisis.eu" target="_blank" rel="noopener" class="footer-venue" aria-label="Visit Anamnisis Hall website">Anamnisis Hall &rarr;</a>
   </footer>
@@ -2623,7 +2438,7 @@
 
     // Wedding date — set to exact datetime in local Cyprus time
     // Example: '2026-09-12T18:00:00+03:00'
-    const WEDDING_DATE = '[WEDDING_DATETIME]';
+    const WEDDING_DATE = '2026-05-23T00:00:00';
 
     // RSVP endpoint — leave blank to simulate submission
     const RSVP_ENDPOINT = '';
@@ -2710,7 +2525,7 @@
 
       var W, H, particles;
       var PETAL_COUNT = 18;
-      var ACCENT_RGB  = '139, 115, 85';
+      var ACCENT_RGB  = '200, 169, 110';
 
       function resize() {
         W = canvas.width  = canvas.offsetWidth;
@@ -3104,10 +2919,6 @@
     window.showSuccess = function() {
       uploadForm.style.display = 'none';
       uploadSuccess.classList.add('show');
-      // Refresh photo wall after upload
-      setTimeout(function() {
-        if (typeof window.loadPhotoWall === 'function') window.loadPhotoWall();
-      }, 2000);
     };
 
     window.resetUpload = function() {
@@ -3130,7 +2941,7 @@
   <!-- ═══════ Firebase Upload Module ═══════ -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-    import { getStorage, ref, uploadBytesResumable, listAll, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
+    import { getStorage, ref, uploadBytesResumable } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
 
     let storage = null;
 
@@ -3230,88 +3041,6 @@
       }
     });
 
-    /* ── Load Guest Photo Wall ── */
-    var photoWallGrid  = document.getElementById('photo-wall-grid');
-    var photoWallEmpty = document.getElementById('photo-wall-empty');
-    var MAX_WALL_PHOTOS = 12;
-
-    async function loadPhotoWall() {
-      if (!storage) {
-        // No Firebase — hide skeletons
-        if (photoWallGrid) {
-          photoWallGrid.innerHTML = '';
-          photoWallEmpty.style.display = 'block';
-        }
-        return;
-      }
-
-      try {
-        var uploadsRef = ref(storage, 'uploads');
-        var guestFolders = await listAll(uploadsRef);
-
-        var allFiles = [];
-        for (var folder of guestFolders.prefixes) {
-          var folderContents = await listAll(folder);
-          // Only images (exclude videos for the wall)
-          var imageFiles = folderContents.items.filter(function(item) {
-            var name = item.name.toLowerCase();
-            return name.endsWith('.jpg') || name.endsWith('.jpeg')
-                || name.endsWith('.png') || name.endsWith('.webp')
-                || name.endsWith('.heic');
-          });
-          // Capture guest name from folder name
-          imageFiles.forEach(function(file) {
-            allFiles.push({ ref: file, guestName: folder.name.replace(/_/g, ' ') });
-          });
-        }
-
-        if (allFiles.length === 0) {
-          photoWallGrid.innerHTML = '';
-          photoWallEmpty.style.display = 'block';
-          return;
-        }
-
-        // Shuffle and take up to MAX_WALL_PHOTOS
-        allFiles.sort(function() { return Math.random() - 0.5; });
-        var selected = allFiles.slice(0, MAX_WALL_PHOTOS);
-
-        // Fetch download URLs
-        var urlPromises = selected.map(function(f) {
-          return getDownloadURL(f.ref).then(function(url) {
-            return { url: url, guestName: f.guestName };
-          });
-        });
-
-        var results = await Promise.all(urlPromises);
-
-        // Clear skeletons
-        photoWallGrid.innerHTML = '';
-
-        results.forEach(function(result) {
-          var item = document.createElement('div');
-          item.className = 'photo-wall__item';
-          item.setAttribute('data-guest', result.guestName);
-          item.setAttribute('tabindex', '0');
-          item.setAttribute('role', 'img');
-          item.setAttribute('aria-label', 'Photo by ' + result.guestName);
-
-          var img = document.createElement('img');
-          img.src = result.url;
-          img.alt = 'Wedding photo shared by ' + result.guestName;
-          img.loading = 'lazy';
-          item.appendChild(img);
-          photoWallGrid.appendChild(item);
-        });
-
-      } catch (err) {
-        console.error('Photo wall load error:', err);
-        photoWallGrid.innerHTML = '';
-        photoWallEmpty.style.display = 'block';
-      }
-    }
-
-    window.loadPhotoWall = loadPhotoWall;
-    loadPhotoWall();
   </script>
 </body>
 </html>
