@@ -1142,139 +1142,307 @@
     /* ───────── Gallery / Our Story ───────── */
     .gallery {
       background: var(--white);
-      padding: 80px 24px;
+      padding: 100px 0 120px;
     }
 
     .gallery-inner {
-      max-width: 880px;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 0 48px;
     }
 
     .gallery-subtitle {
       font-family: 'DM Sans', sans-serif;
       font-weight: 300;
-      font-size: 0.95rem;
-      line-height: 1.75;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--mid-gray);
       text-align: center;
-      max-width: 400px;
-      margin: -32px auto 48px;
+      margin-bottom: 16px;
     }
 
-    /* Story Timeline */
+    .gallery-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      text-align: center;
+      color: var(--dark);
+      margin-bottom: 24px;
+    }
+
+    .gallery-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold-line);
+      margin: 0 auto 72px;
+      border: none;
+    }
+
+    /* ── Timeline spine ── */
     .story-timeline {
       display: flex;
       flex-direction: column;
-      gap: 72px;
-      margin-top: 64px;
+      position: relative;
+      padding-left: 160px;
     }
 
+    .story-timeline::before {
+      content: '';
+      position: absolute;
+      left: 160px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--gold-line);
+      opacity: 0.45;
+    }
+
+    /* ── Base moment ── */
     .story-moment {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 32px 48px;
-      align-items: start;
+      position: relative;
+      padding-bottom: 80px;
     }
 
-    .story-moment--right {
-      direction: rtl;
-    }
-
-    .story-moment--right > * {
-      direction: ltr;
-    }
-
-    /* Meta column */
     .story-moment__meta {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 8px;
+      position: absolute;
+      left: -160px;
+      width: 140px;
       text-align: right;
-    }
-
-    .story-moment--right .story-moment__meta {
-      text-align: left;
+      padding-top: 4px;
     }
 
     .story-moment__year {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
       font-style: italic;
-      font-size: 2rem;
-      color: var(--accent);
+      font-size: 2.4rem;
       line-height: 1;
+      color: var(--dark);
+      display: block;
     }
 
     .story-moment__label {
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 400;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--mid-gray);
+      color: var(--accent);
+      display: block;
+      margin-top: 6px;
     }
 
-    /* Photo + caption body */
     .story-moment__body {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+      position: relative;
     }
 
+    .story-moment__body::before {
+      content: '';
+      position: absolute;
+      left: -22px;
+      top: 20px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1px solid var(--gold-line);
+      transform: translateX(-50%);
+    }
+
+    /* ── Photo base ── */
     .story-moment__photo {
       border-radius: var(--radius-md);
       overflow: hidden;
       background: var(--light-gray);
+      display: block;
+      width: 100%;
       cursor: pointer;
-      position: relative;
     }
-
-    .story-moment__photo--portrait  { aspect-ratio: 4/5;  max-width: 320px; }
-    .story-moment__photo--landscape { aspect-ratio: 3/2;  max-width: 520px; }
-    .story-moment__photo--square    { aspect-ratio: 1/1;  max-width: 360px; }
 
     .story-moment__photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform var(--duration-slow) var(--ease-out-expo);
+      transition: transform 420ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
     @media (hover: hover) {
       .story-moment__photo:hover img {
-        transform: scale(1.04);
+        transform: scale(1.035);
       }
     }
 
-    /* Placeholder inner */
-    .photo-placeholder-inner {
-      width: 100%;
-      height: 100%;
-      min-height: 200px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .photo-placeholder-inner svg {
-      width: 28px;
-      height: 28px;
-      stroke: var(--mid-gray);
-      fill: none;
-    }
-
-    /* Caption */
+    /* ── Caption ── */
     .story-moment__caption {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
-      font-size: 0.92rem;
-      line-height: 1.75;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.65;
       color: var(--mid-gray);
+      margin-top: 14px;
       max-width: 380px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Single portrait ── */
+    .story-moment--single-portrait .story-moment__photo-wrap {
+      width: 55%;
+      min-width: 220px;
+    }
+
+    .story-moment--single-portrait .story-moment__photo {
+      aspect-ratio: 4 / 5;
+    }
+
+    /* ── Single landscape ── */
+    .story-moment--single-landscape .story-moment__photo-wrap {
+      width: 100%;
+    }
+
+    .story-moment--single-landscape .story-moment__photo {
+      aspect-ratio: 3 / 2;
+    }
+
+    /* ── Pair ── */
+    .story-moment--pair {
+      padding-bottom: 96px;
+    }
+
+    .story-moment--pair .story-moment__photo-row {
+      display: grid;
+      grid-template-columns: 58fr 38fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .story-moment--pair .story-moment__photo {
+      aspect-ratio: 3 / 2;
+      width: 100%;
+    }
+
+    /* ── Trio (Rome) ── */
+    .story-moment--trio {
+      padding-bottom: 112px;
+    }
+
+    .story-moment--trio .story-moment__body::before {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-color: var(--accent);
+      left: -25px;
+    }
+
+    .story-moment--trio .story-moment__photo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .story-moment--trio .story-moment__photo {
+      aspect-ratio: 3 / 4;
+    }
+
+    .story-moment--trio .story-moment__photo:nth-child(2) {
+      aspect-ratio: 2 / 3;
+    }
+
+    .story-moment--trio .story-moment__caption {
+      text-align: center;
+      margin: 14px auto 0;
+      max-width: 280px;
+    }
+
+    /* ── Wide bleed ── */
+    .story-moment--wide .story-moment__photo-wrap {
+      width: calc(100% + 48px);
+    }
+
+    .story-moment--wide .story-moment__photo {
+      aspect-ratio: 16 / 9;
+    }
+
+    /* ── Tablet ── */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .gallery-inner { padding: 0 32px; }
+      .story-timeline { padding-left: 120px; }
+      .story-timeline::before { left: 120px; }
+      .story-moment__meta { left: -120px; width: 100px; }
+      .story-moment__year { font-size: 2rem; }
+      .story-moment--pair .story-moment__photo-row { grid-template-columns: 55fr 41fr; }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 767px) {
+      .gallery { padding: 64px 0 80px; }
+      .gallery-inner { padding: 0 20px; }
+      .story-timeline { padding-left: 0; }
+      .story-timeline::before { display: none; }
+      .story-moment { display: block; padding-bottom: 56px; }
+
+      .story-moment__meta {
+        position: static;
+        width: auto;
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .story-moment__year { font-size: 1.8rem; }
+      .story-moment__label { margin-top: 0; }
+      .story-moment__body::before { display: none; }
+
+      .story-moment--single-portrait .story-moment__photo-wrap,
+      .story-moment--single-landscape .story-moment__photo-wrap,
+      .story-moment--wide .story-moment__photo-wrap { width: 100%; }
+
+      .story-moment--wide .story-moment__photo { aspect-ratio: 3 / 2; }
+
+      .story-moment--pair .story-moment__photo-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .story-moment--pair .story-moment__photo:nth-child(2) {
+        width: 72%;
+        margin-left: auto;
+      }
+
+      .story-moment--trio .story-moment__photo-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 8px;
+      }
+
+      .story-moment--trio .story-moment__photo:nth-child(1) {
+        grid-column: 1 / -1;
+        aspect-ratio: 3 / 2;
+      }
+
+      .story-moment--trio .story-moment__photo:nth-child(2),
+      .story-moment--trio .story-moment__photo:nth-child(3) {
+        aspect-ratio: 3 / 4;
+      }
+
+      .story-moment--trio .story-moment__caption {
+        text-align: left;
+        margin: 14px 0 0;
+        max-width: 100%;
+      }
+
+      .story-moment--wide .story-moment__photo-wrap { width: 100%; }
+      .story-moment__caption { font-size: 0.95rem; max-width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .story-moment__photo img { transition: none; }
     }
 
     /* ───────── Accent Strip ───────── */
@@ -1794,7 +1962,6 @@
 
       .our-day,
       .schedule,
-      .gallery,
       .upload-section {
         padding: 60px 20px;
       }
@@ -1825,35 +1992,6 @@
 
       .timeline-v2__time-col-inline {
         display: block;
-      }
-
-      /* Story */
-      .story-moment,
-      .story-moment--right {
-        grid-template-columns: 1fr;
-        direction: ltr;
-      }
-
-      .story-moment__meta {
-        flex-direction: row;
-        align-items: baseline;
-        gap: 12px;
-        text-align: left;
-      }
-
-      .story-moment__year {
-        font-size: 1.5rem;
-      }
-
-      .story-moment__photo--portrait,
-      .story-moment__photo--landscape,
-      .story-moment__photo--square {
-        max-width: 100%;
-      }
-
-      .story-timeline {
-        gap: 48px;
-        margin-top: 40px;
       }
 
       /* Lightbox on mobile */
@@ -2196,158 +2334,209 @@
       <div class="gallery-inner">
         <h2 class="section-label reveal">Our Story</h2>
         <p class="gallery-subtitle reveal">A few chapters of our favourite adventure</p>
+        <hr class="gallery-divider" aria-hidden="true">
 
         <div class="story-timeline">
 
-          <!-- 2019 — left -->
-          <article class="story-moment reveal" data-delay="0">
+          <!-- 2019 — How It Started (wide) -->
+          <article class="story-moment story-moment--single-portrait story-moment--wide reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2019</span>
               <span class="story-moment__label">How It Started</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Couple kissing on a clifftop overlooking Lara Beach, Cyprus">
-                <img src="photos/IMG-7d80a1e09b8d171ade4ba40dcd592996-V.jpg" alt="Couple selfie with a kiss on the cheek, beautiful coastal beach below" loading="lazy">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="Couple kissing on a clifftop overlooking Lara Beach, Cyprus">
+                  <img src="photos/IMG-7d80a1e09b8d171ade4ba40dcd592996-V.jpg" alt="Couple selfie with a kiss on the cheek, beautiful coastal beach below" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">A summer, a beach, a kiss — and suddenly everything changed.</p>
             </div>
           </article>
 
-          <!-- 2019 — right -->
-          <article class="story-moment story-moment--right reveal" data-delay="100">
+          <!-- 2019 — Exploring Together -->
+          <article class="story-moment story-moment--single-portrait reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2019</span>
               <span class="story-moment__label">Exploring Together</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Couple standing inside Avakas Gorge, Cyprus">
-                <img src="photos/IMG-ee4ba29907c3644a57d3945fbee970d6-V.jpg" alt="Couple standing inside a dramatic narrow canyon gorge" loading="lazy">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="Couple standing inside a dramatic narrow canyon gorge">
+                  <img src="photos/IMG-ee4ba29907c3644a57d3945fbee970d6-V.jpg" alt="Couple standing inside a dramatic narrow canyon gorge" loading="lazy">
+                </div>
               </div>
-              <p class="story-moment__caption">Deep in the rock, light overhead, nowhere else to be.</p>
+              <p class="story-moment__caption">Every new place, discovered together.</p>
             </div>
           </article>
 
-          <!-- 2020 — left -->
-          <article class="story-moment reveal" data-delay="0">
+          <!-- 2020 -->
+          <article class="story-moment story-moment--single-landscape reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2020</span>
-              <span class="story-moment__label">Lost Together Abroad</span>
+              <span class="story-moment__label">Closer to Home</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Neofytos and Tatiana on the Dingle Peninsula cliffs, Ireland">
-                <img src="photos/IMG_0719.jpeg" alt="Neofytos and Tatiana on the coastal cliffs, smiling together" loading="lazy">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="Couple on the coastal cliffs">
+                  <img src="photos/IMG_0719.jpeg" alt="Neofytos and Tatiana on the coastal cliffs, smiling together" loading="lazy">
+                </div>
               </div>
-              <p class="story-moment__caption">The cliffs knew before we did.</p>
+              <p class="story-moment__caption">The world quieted. We had each other.</p>
             </div>
           </article>
 
-          <!-- 2021 — right -->
-          <article class="story-moment story-moment--right reveal" data-delay="100">
+          <!-- 2021 — Pair -->
+          <article class="story-moment story-moment--pair reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2021</span>
               <span class="story-moment__label">Further Afield</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--landscape" aria-label="Couple sitting on a hilltop overlooking a sweeping river valley">
-                <img src="photos/IMG_3839.jpeg" alt="Couple sitting on a sunlit hilltop looking out over a sweeping river valley" loading="lazy">
+              <div class="story-moment__photo-row">
+                <div class="story-moment__photo" aria-label="Couple sitting on a hilltop overlooking a sweeping river valley">
+                  <img src="photos/IMG_3839.jpeg" alt="Couple sitting on a sunlit hilltop looking out over a sweeping river valley" loading="lazy">
+                </div>
+                <div class="story-moment__photo" aria-label="Couple hiking in Wales">
+                  <img src="photos/IMG-20210531-WA0065.JPG" alt="Couple hiking in Wales" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">Up high, everything else quiets down.</p>
             </div>
           </article>
 
-          <!-- 2022 — left -->
-          <article class="story-moment reveal" data-delay="0">
+          <!-- 2022 — City Winters -->
+          <article class="story-moment story-moment--single-portrait reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2022</span>
               <span class="story-moment__label">City Winters</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Couple on the Thames embankment in London, Millennium Bridge in the background">
-                <img src="photos/IMG_3142.jpeg" alt="Couple standing together on the Thames embankment in winter coats, Millennium Bridge in the background" loading="lazy">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="Couple on the Thames embankment, Millennium Bridge behind them">
+                  <img src="photos/IMG_3142.jpeg" alt="Couple standing together on the Thames embankment in winter coats, Millennium Bridge in the background" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">London in winter — bundled up, happy, nowhere else we'd rather be.</p>
             </div>
           </article>
 
-          <!-- 2022 — right -->
-          <article class="story-moment story-moment--right reveal" data-delay="100">
+          <!-- 2022 — Café -->
+          <article class="story-moment story-moment--single-landscape reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2022</span>
-              <span class="story-moment__label">Somewhere Warm</span>
+              <span class="story-moment__label">Golden Afternoons</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--square" aria-label="Couple at a beach café with frappés, sea behind them">
-                <img src="photos/IMG_6299.JPG" alt="Couple laughing together across a beach café table with iced coffees, golden afternoon light" loading="lazy">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="Couple laughing at a beach café with iced coffees">
+                  <img src="photos/IMG_6299.JPG" alt="Couple laughing together across a beach café table with iced coffees, golden afternoon light" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">Iced coffee, golden light, unhurried.</p>
             </div>
           </article>
 
-          <!-- 2023 — left -->
-          <article class="story-moment reveal" data-delay="0">
+          <!-- 2023 — Pair -->
+          <article class="story-moment story-moment--pair reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2023</span>
               <span class="story-moment__label">Just Us</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--square" aria-label="">
-                <img src="photos/IMG_7265.JPG" alt="" loading="lazy">
+              <div class="story-moment__photo-row">
+                <div class="story-moment__photo" aria-label="">
+                  <img src="photos/IMG_7265.JPG" alt="" loading="lazy">
+                </div>
+                <div class="story-moment__photo" aria-label="Couple together at a wedding">
+                  <img src="photos/IMG_4316.jpeg" alt="Couple together at a wedding" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">Some moments need no explanation.</p>
             </div>
           </article>
 
-          <!-- 2024 — right -->
-          <article class="story-moment story-moment--right reveal" data-delay="100">
+          <!-- 2023 — Paris -->
+          <article class="story-moment story-moment--single-landscape reveal" data-delay="0">
+            <div class="story-moment__meta">
+              <span class="story-moment__year">2023</span>
+              <span class="story-moment__label">Paris</span>
+            </div>
+            <div class="story-moment__body">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="Couple in Paris">
+                  <img src="photos/50eaee55-1072-409e-adc5-b490768ae0d3.JPG" alt="Couple in Paris" loading="lazy">
+                </div>
+              </div>
+              <p class="story-moment__caption">Paris least of all needs an explanation.</p>
+            </div>
+          </article>
+
+          <!-- 2024 — Together -->
+          <article class="story-moment story-moment--single-landscape reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2024</span>
               <span class="story-moment__label">Together</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--landscape" aria-label="">
-                <img src="photos/IMG_4366.jpeg" alt="" loading="lazy">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="">
+                  <img src="photos/IMG_4366.jpeg" alt="" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">Every photo a reason to smile later.</p>
             </div>
           </article>
 
-          <!-- 2025 — left -->
-          <article class="story-moment reveal" data-delay="0">
+          <!-- 2025 — Ancient Streets -->
+          <article class="story-moment story-moment--single-landscape reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2025</span>
               <span class="story-moment__label">Ancient Streets</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--landscape" aria-label="Couple holding hands in an old Arabian souk with a vivid blue wooden door">
-                <img src="photos/IMG_6135.JPG" alt="Couple standing facing each other and holding hands in a historic Arabian courtyard with a striking blue door" loading="lazy">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="Couple holding hands in a historic Arabian courtyard with a striking blue door">
+                  <img src="photos/IMG_6135.JPG" alt="Couple standing facing each other and holding hands in a historic Arabian courtyard with a striking blue door" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">Blue door, old city, no map needed.</p>
             </div>
           </article>
 
-          <!-- 2025 — right -->
-          <article class="story-moment story-moment--right reveal" data-delay="100">
+          <!-- 2025 — Rome Trio -->
+          <article class="story-moment story-moment--trio reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2025</span>
               <span class="story-moment__label">Golden Hours</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--portrait" aria-label="Couple embracing at sunset above Piazza del Popolo, Rome">
-                <img src="photos/IMG_8220.jpeg" alt="Couple in a close embrace at golden hour above Rome, the Piazza del Popolo spreading behind them" loading="lazy">
+              <div class="story-moment__photo-row">
+                <div class="story-moment__photo" aria-label="Couple embracing at sunset above Piazza del Popolo, Rome">
+                  <img src="photos/IMG_8220.jpeg" alt="Couple in a close embrace at golden hour above Rome, the Piazza del Popolo spreading behind them" loading="lazy">
+                </div>
+                <div class="story-moment__photo" aria-label="Couple in Rome">
+                  <img src="photos/IMG_0756.JPG" alt="Couple in Rome" loading="lazy">
+                </div>
+                <div class="story-moment__photo" aria-label="Couple in Rome">
+                  <img src="photos/IMG_7921.JPG" alt="Couple in Rome" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">Rome at dusk — and the best chapter still ahead.</p>
             </div>
           </article>
 
-          <!-- 2026 — left -->
-          <article class="story-moment reveal" data-delay="0">
+          <!-- 2026 — Close to Home (wide) -->
+          <article class="story-moment story-moment--single-portrait story-moment--wide reveal" data-delay="0">
             <div class="story-moment__meta">
               <span class="story-moment__year">2026</span>
               <span class="story-moment__label">Close to Home</span>
             </div>
             <div class="story-moment__body">
-              <div class="story-moment__photo story-moment__photo--portrait" aria-label="">
-                <img src="photos/IMG_9466.jpeg" alt="" loading="lazy">
+              <div class="story-moment__photo-wrap">
+                <div class="story-moment__photo" aria-label="">
+                  <img src="photos/IMG_9466.jpeg" alt="" loading="lazy">
+                </div>
               </div>
               <p class="story-moment__caption">Every photo a reason to smile later.</p>
             </div>
@@ -2664,96 +2853,87 @@
     sections.forEach(function(s) { sectionObserver.observe(s); });
 
     /* ───────── RSVP ───────── */
-    var rsvpForm          = document.getElementById('rsvp-form');
-    var rsvpAttending     = document.getElementById('rsvp-attending-fields');
-    var rsvpDeclining     = document.getElementById('rsvp-declining-fields');
-    var rsvpSubmit        = document.getElementById('rsvp-submit');
-    var rsvpSuccess       = document.getElementById('rsvp-success');
-    var rsvpSuccessBody   = document.getElementById('rsvp-success-body');
-    var rsvpFormError     = document.getElementById('rsvp-form-error');
-    var rsvpGuestCount    = document.getElementById('rsvp-guest-count');
-    var rsvpGuestsOutput  = document.getElementById('rsvp-guests');
-    var guestCount        = 1;
+    var rsvpForm = document.getElementById('rsvp-form');
+    if (rsvpForm) {
+      var rsvpAttending     = document.getElementById('rsvp-attending-fields');
+      var rsvpDeclining     = document.getElementById('rsvp-declining-fields');
+      var rsvpSubmit        = document.getElementById('rsvp-submit');
+      var rsvpSuccess       = document.getElementById('rsvp-success');
+      var rsvpSuccessBody   = document.getElementById('rsvp-success-body');
+      var rsvpFormError     = document.getElementById('rsvp-form-error');
+      var rsvpGuestCount    = document.getElementById('rsvp-guest-count');
+      var rsvpGuestsOutput  = document.getElementById('rsvp-guests');
+      var guestCount        = 1;
 
-    /* Attendance toggle */
-    document.querySelectorAll('input[name="attendance"]').forEach(function(radio) {
-      radio.addEventListener('change', function() {
+      document.querySelectorAll('input[name="attendance"]').forEach(function(radio) {
+        radio.addEventListener('change', function() {
+          rsvpFormError.textContent = '';
+          if (this.value === 'yes') {
+            rsvpAttending.classList.add('visible');
+            rsvpDeclining.classList.remove('visible');
+          } else {
+            rsvpAttending.classList.remove('visible');
+            rsvpDeclining.classList.add('visible');
+          }
+        });
+      });
+
+      var rsvpMinus = document.getElementById('rsvp-minus');
+      var rsvpPlus  = document.getElementById('rsvp-plus');
+      if (rsvpMinus) rsvpMinus.addEventListener('click', function() {
+        if (guestCount > 1) { guestCount--; rsvpGuestsOutput.textContent = guestCount; rsvpGuestCount.value = guestCount; }
+      });
+      if (rsvpPlus) rsvpPlus.addEventListener('click', function() {
+        if (guestCount < 10) { guestCount++; rsvpGuestsOutput.textContent = guestCount; rsvpGuestCount.value = guestCount; }
+      });
+
+      rsvpForm.addEventListener('submit', function(e) {
+        e.preventDefault();
         rsvpFormError.textContent = '';
-        if (this.value === 'yes') {
-          rsvpAttending.classList.add('visible');
-          rsvpDeclining.classList.remove('visible');
-        } else {
-          rsvpAttending.classList.remove('visible');
-          rsvpDeclining.classList.add('visible');
-        }
-      });
-    });
 
-    /* Guest stepper */
-    document.getElementById('rsvp-minus').addEventListener('click', function() {
-      if (guestCount > 1) {
-        guestCount--;
-        rsvpGuestsOutput.textContent = guestCount;
-        rsvpGuestCount.value = guestCount;
-      }
-    });
-
-    document.getElementById('rsvp-plus').addEventListener('click', function() {
-      if (guestCount < 10) {
-        guestCount++;
-        rsvpGuestsOutput.textContent = guestCount;
-        rsvpGuestCount.value = guestCount;
-      }
-    });
-
-    /* Form submission */
-    rsvpForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      rsvpFormError.textContent = '';
-
-      var attendance = rsvpForm.querySelector('input[name="attendance"]:checked');
-      if (!attendance) {
-        rsvpFormError.textContent = 'Please let us know if you\'ll be joining us.';
-        return;
-      }
-
-      if (attendance.value === 'yes') {
-        var nameInput = document.getElementById('rsvp-name');
-        if (!nameInput.value.trim()) {
-          nameInput.classList.add('error');
-          document.getElementById('rsvp-name-error').textContent = 'Please enter your name.';
-          nameInput.focus();
+        var attendance = rsvpForm.querySelector('input[name="attendance"]:checked');
+        if (!attendance) {
+          rsvpFormError.textContent = 'Please let us know if you\'ll be joining us.';
           return;
-        } else {
-          nameInput.classList.remove('error');
-          document.getElementById('rsvp-name-error').textContent = '';
         }
-      }
 
-      rsvpSubmit.disabled = true;
+        if (attendance.value === 'yes') {
+          var nameInput = document.getElementById('rsvp-name');
+          if (!nameInput.value.trim()) {
+            nameInput.classList.add('error');
+            document.getElementById('rsvp-name-error').textContent = 'Please enter your name.';
+            nameInput.focus();
+            return;
+          } else {
+            nameInput.classList.remove('error');
+            document.getElementById('rsvp-name-error').textContent = '';
+          }
+        }
 
-      /* Simulate or real submission */
-      var submitPromise;
-      if (!RSVP_ENDPOINT) {
-        submitPromise = new Promise(function(resolve) { setTimeout(resolve, 800); });
-      } else {
-        var data = new FormData(rsvpForm);
-        submitPromise = fetch(RSVP_ENDPOINT, { method: 'POST', body: data })
-          .then(function(res) { if (!res.ok) throw new Error('Network error'); });
-      }
+        rsvpSubmit.disabled = true;
 
-      submitPromise.then(function() {
-        var isAttending = rsvpForm.querySelector('input[name="attendance"]:checked').value === 'yes';
-        rsvpSuccessBody.textContent = isAttending
-          ? 'We can\'t wait to celebrate with you in Cyprus.'
-          : 'We\'ll miss you — thank you for letting us know.';
-        rsvpForm.style.display = 'none';
-        rsvpSuccess.setAttribute('aria-hidden', 'false');
-      }).catch(function() {
-        rsvpFormError.textContent = 'Something went wrong. Please try again or reach out to us directly.';
-        rsvpSubmit.disabled = false;
+        var submitPromise;
+        if (!RSVP_ENDPOINT) {
+          submitPromise = new Promise(function(resolve) { setTimeout(resolve, 800); });
+        } else {
+          var data = new FormData(rsvpForm);
+          submitPromise = fetch(RSVP_ENDPOINT, { method: 'POST', body: data })
+            .then(function(res) { if (!res.ok) throw new Error('Network error'); });
+        }
+
+        submitPromise.then(function() {
+          var isAttending = rsvpForm.querySelector('input[name="attendance"]:checked').value === 'yes';
+          rsvpSuccessBody.textContent = isAttending
+            ? 'We can\'t wait to celebrate with you in Cyprus.'
+            : 'We\'ll miss you — thank you for letting us know.';
+          rsvpForm.style.display = 'none';
+          rsvpSuccess.setAttribute('aria-hidden', 'false');
+        }).catch(function() {
+          rsvpFormError.textContent = 'Something went wrong. Please try again or reach out to us directly.';
+          rsvpSubmit.disabled = false;
+        });
       });
-    });
+    }
 
     /* ───────── Lightbox ───────── */
     (function() {
@@ -2894,26 +3074,36 @@
     });
 
     fileInput.addEventListener('change', function() {
-      function tryRead() {
-        var files = fileInput.files;
-        if (files && files.length > 0 && files[0].size > 0) {
-          handleFiles(files);
-          return true;
-        }
-        return false;
+      var files = fileInput.files;
+      console.log('[upload] change fired, files:', files ? files.length : 'null', files && files[0] ? 'size=' + files[0].size : '');
+      if (files && files.length > 0) {
+        handleFiles(files);
+      } else {
+        console.log('[upload] files empty on change, starting poll');
+        var attempts = 0;
+        var poll = setInterval(function() {
+          attempts++;
+          var f = fileInput.files;
+          console.log('[upload] poll attempt', attempts, 'files:', f ? f.length : 'null');
+          if ((f && f.length > 0) || attempts >= 20) {
+            clearInterval(poll);
+            if (f && f.length > 0) handleFiles(f);
+            else console.log('[upload] gave up polling, files never populated');
+          }
+        }, 200);
       }
-      if (tryRead()) return;
-      // iOS iCloud photos: files may not be ready immediately
-      var attempts = 0;
-      var poll = setInterval(function() {
-        attempts++;
-        if (tryRead() || attempts >= 20) clearInterval(poll);
-      }, 200);
     });
 
     var MAX_FILE_SIZE = 200 * 1024 * 1024; // 200MB
 
+    function isImageFile(file) {
+      if (file.type && file.type.startsWith('image/')) return true;
+      var ext = file.name.split('.').pop().toLowerCase();
+      return ['jpg','jpeg','png','gif','webp','heic','heif','avif','bmp','tiff','tif'].indexOf(ext) !== -1;
+    }
+
     function handleFiles(files) {
+      console.log('[upload] handleFiles called with', files.length, 'files');
       selectedFiles = Array.from(files).filter(function(file) {
         if (file.size > MAX_FILE_SIZE) {
           alert(file.name + ' is larger than 200MB and cannot be uploaded.');
@@ -2928,15 +3118,15 @@
         uploadBtn.disabled = false;
 
         selectedFiles.forEach(function(file) {
-          if (file.type.startsWith('image/')) {
+          if (isImageFile(file)) {
             var img = document.createElement('img');
             img.classList.add('preview-thumb');
             img.alt = file.name;
-            var reader = new FileReader();
-            reader.onload = function(e) {
-              img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            if (file.size > 0) {
+              var reader = new FileReader();
+              reader.onload = function(e) { img.src = e.target.result; };
+              reader.readAsDataURL(file);
+            }
             previewGrid.appendChild(img);
           } else {
             var div = document.createElement('div');
@@ -3005,7 +3195,9 @@
         var timestamp = Date.now();
         var storagePath = 'uploads/' + guestName + '/' + timestamp + '_' + file.name;
         var storageRef = ref(storage, storagePath);
-        var mimeType = file.type || 'image/jpeg';
+        var ext = file.name.split('.').pop().toLowerCase();
+        var extMime = { heic: 'image/heic', heif: 'image/heif', mov: 'video/quicktime', mp4: 'video/mp4', avi: 'video/x-msvideo', mkv: 'video/x-matroska' };
+        var mimeType = file.type || extMime[ext] || 'image/jpeg';
         var uploadTask = uploadBytesResumable(storageRef, file, { contentType: mimeType });
 
         uploadTask.on('state_changed',
@@ -3075,6 +3267,8 @@
         uploadBtn.disabled = false;
         uploadBtn.textContent = 'RETRY UPLOAD';
         progressBar.classList.remove('active');
+        var code = err && err.code ? ' (' + err.code + ')' : '';
+        alert('Upload failed' + code + '. Please check your connection and try again.');
       }
     });
 
