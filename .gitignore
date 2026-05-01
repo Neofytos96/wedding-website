@@ -1,0 +1,5 @@
+photos/
+photos-compressed/
+node_modules/
+.DS_Store
+.claude/
