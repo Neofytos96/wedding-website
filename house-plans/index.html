@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Σχέδια επίπλων</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f1ec;color:#222;font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+form{background:#fff;padding:26px 22px;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.1);width:min(340px,calc(100vw - 32px))}
+h1{font-size:21px;margin:0 0 14px}
+input,button{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:9px;min-height:46px}
+input{border:1px solid #bbb;margin-bottom:10px}
+button{border:0;background:#4a3b2c;color:#fff;font-weight:600}
+#msg{min-height:22px;margin-top:8px;font-size:14px;color:#a00}
+</style></head><body>
+<form id="f" hidden><h1>Σχέδια επίπλων</h1>
+<input id="pw" type="password" placeholder="Κωδικός" autocomplete="current-password" autofocus>
+<button>Είσοδος</button><div id="msg"></div></form>
+<script>
+{
+const META = {"salt": "165d12a050b5bfcf56e5f52158f30ea2", "nonce": "e1f8967605e98c1c76f28bc49f511bb7", "check": "230b1c23a9b87827ac3ffdf146d3b0c0e0c248985d08c16716aee90783027c26"};
+const DATA = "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";
+const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const IV = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+const W = new Uint32Array(64);
+function compress(H) {
+  for (let i = 16; i < 64; i++) {
+    const x = W[i-15], y = W[i-2];
+    W[i] = (W[i-16] + (((x>>>7)|(x<<25)) ^ ((x>>>18)|(x<<14)) ^ (x>>>3)) + W[i-7] + (((y>>>17)|(y<<15)) ^ ((y>>>19)|(y<<13)) ^ (y>>>10))) | 0;
+  }
+  let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+  for (let i = 0; i < 64; i++) {
+    const t1 = (h + (((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7))) + ((e&f) ^ (~e&g)) + K[i] + W[i]) | 0;
+    const t2 = ((((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10))) + ((a&b) ^ (a&c) ^ (b&c))) | 0;
+    h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+  }
+  H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0; H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+}
+function sha256(bytes) {
+  const n = bytes.length, blocks = Math.ceil((n + 9) / 64), buf = new Uint8Array(blocks * 64);
+  buf.set(bytes); buf[n] = 0x80;
+  const bits = n * 8; buf[buf.length-4] = bits>>>24; buf[buf.length-3] = bits>>>16; buf[buf.length-2] = bits>>>8; buf[buf.length-1] = bits;
+  const H = new Uint32Array(IV);
+  for (let o = 0; o < buf.length; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = (buf[o+4*i]<<24) | (buf[o+4*i+1]<<16) | (buf[o+4*i+2]<<8) | buf[o+4*i+3];
+    compress(H);
+  }
+  const out = new Uint8Array(32);
+  for (let i = 0; i < 8; i++) { out[4*i]=H[i]>>>24; out[4*i+1]=H[i]>>>16; out[4*i+2]=H[i]>>>8; out[4*i+3]=H[i]; }
+  return out;
+}
+const hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+const unhex = s => new Uint8Array(s.match(/../g).map(x => parseInt(x, 16)));
+const cat = (...a) => { const o = new Uint8Array(a.reduce((s, x) => s + x.length, 0)); let p = 0; for (const x of a) { o.set(x, p); p += x.length; } return o; };
+const enc = new TextEncoder();
+
+function derive(pw) {
+  let k = sha256(cat(unhex(META.salt), enc.encode(pw)));
+  for (let i = 0; i < 50000; i++) k = sha256(k);
+  return k;
+}
+const ok = k => hex(sha256(cat(k, enc.encode('check')))) === META.check;
+
+function open(k) {
+  const bin = atob(DATA), n = bin.length, data = new Uint8Array(n);
+  for (let i = 0; i < n; i++) data[i] = bin.charCodeAt(i);
+  const kw = [], nw = [], nonce = unhex(META.nonce), H = new Uint32Array(8);
+  for (let i = 0; i < 8; i++) kw.push((k[4*i]<<24)|(k[4*i+1]<<16)|(k[4*i+2]<<8)|k[4*i+3]);
+  for (let i = 0; i < 4; i++) nw.push((nonce[4*i]<<24)|(nonce[4*i+1]<<16)|(nonce[4*i+2]<<8)|nonce[4*i+3]);
+  for (let blk = 0, o = 0; o < n; blk++, o += 32) {
+    for (let i = 0; i < 8; i++) W[i] = kw[i];
+    for (let i = 0; i < 4; i++) W[8+i] = nw[i];
+    W[12] = blk; W[13] = 0x80000000; W[14] = 0; W[15] = 416;
+    H.set(IV); compress(H);
+    for (let i = 0; i < 32 && o + i < n; i++) data[o+i] ^= (H[i>>2] >>> (24 - 8*(i&3))) & 255;
+  }
+  const html = new TextDecoder().decode(data);
+  document.open(); document.write(html); document.close();
+}
+
+const form = document.getElementById('f'), msg = document.getElementById('msg');
+let saved = null; try { saved = localStorage.getItem('plans-key'); } catch (e) {}
+if (saved && ok(unhex(saved))) addEventListener('load', () => setTimeout(() => open(unhex(saved)), 0));   // after the gate page has finished parsing, so nothing of it remains
+else {
+  form.hidden = false;
+  form.addEventListener('submit', ev => {
+    ev.preventDefault(); msg.textContent = 'Άνοιγμα…';
+    setTimeout(() => {
+      const k = derive(document.getElementById('pw').value);
+      if (!ok(k)) { msg.textContent = 'Λάθος κωδικός'; return; }
+      try { localStorage.setItem('plans-key', hex(k)); } catch (e) {}
+      open(k);
+    }, 30);
+  });
+}
+}
+</script>
+</body></html>
